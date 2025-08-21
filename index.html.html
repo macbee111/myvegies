@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Macbee's Vegie Tales</title>
+  <meta name="description" content="Macbee's Vegie Tales – teaching complete beginners how to grow vegetables at home or on small farms." />
+  <style>
+    :root{
+      --bg:#f7fbf4;
+      --card:#ffffff;
+      --text:#183018;
+      --muted:#4a6b4a;
+      --brand:#2f9e44; /* green */
+      --brand-dark:#227a34;
+      --accent:#ffb703; /* warm gold */
+      --ring: rgba(47,158,68,.25);
+      --shadow: 0 10px 30px rgba(18, 54, 18, .08);
+      --radius: 18px;                                                                                  
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65}
+    a{color:var(--brand); text-decoration:none}
+    img{max-width:100%; display:block}
+
+    body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+  color: var(--text);
+  line-height: 1.65;
+
+  /* Background image */
+  background: url("vegies.jpg") no-repeat center center fixed;
+  background-size: cover;
+} 
+
+   /* Overlay to keep text readable */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(247, 251, 244, 0.85); /* soft green/white tint */
+      z-index: -1; /* stays behind everything */
+    }
+
+
+
+    /* Header */
+    .site-header{position:sticky; top:0; z-index:100; background:rgba(255,255,255,.85); backdrop-filter: blur(8px); border-bottom:1px solid #e8efe6}
+    .nav{max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:12px 20px}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px}
+    .brand .logo{width:36px; height:36px; display:grid; place-items:center; border-radius:50%; background:linear-gradient(135deg,var(--brand),#66bb6a)}
+    .brand .logo span{font-size:20px}
+    .nav a{padding:8px 12px; border-radius:12px}
+    .nav a:hover{background:#eef6ee}
+    .menu{display:flex; gap:4px; flex-wrap:wrap}
+
+    /* Hero */
+    .hero{max-width:1100px; margin:32px auto 0; padding:32px 20px 10px; display:grid; grid-template-columns:1.2fr .8fr; gap:28px; align-items:center}
+    .hero-card{background:linear-gradient(160deg,#fff, #f1f9f1); padding:28px; border-radius:var(--radius); box-shadow:var(--shadow); border:1px solid #e5efe5}
+    .eyebrow{font-size:.85rem; color:var(--muted); text-transform:uppercase; letter-spacing:.12em}
+    h1{font-size:clamp(1.8rem, 1.2rem + 2.6vw, 3rem); line-height:1.15; margin:.3rem 0 1rem}
+    .lead{font-size:1.1rem}
+    .cta{margin-top:18px; display:flex; gap:12px; flex-wrap:wrap}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius:14px; font-weight:600; border:1px solid transparent; box-shadow:0 4px 14px rgba(47,158,68,.12)}
+    .btn-primary{background:var(--brand); color:#fff}
+    .btn-primary:hover{background:var(--brand-dark)}
+    .btn-ghost{background:#fff; border-color:#e7eee7}
+
+    .hero-img{border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow)}
+
+     .hero-card {
+  height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hero-card video {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  object-fit: contain;
+}
+    
+
+    /* Sections */
+    section{padding:24px 20px}
+    .container{max-width:1100px; margin:0 auto}
+    .section-title{font-size:1.6rem; margin:8px 0 4px}
+    .section-sub{color:var(--muted); margin:0 0 18px}
+
+    /* Cards grid */
+    .grid{display:grid; gap:16px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}.grid.cols-3{grid-template-columns:1fr 1fr}}
+    @media (max-width:640px){.grid.cols-2,.grid.cols-3{grid-template-columns:1fr}}
+
+    .card{background:var(--card); border:1px solid #e7eee7; border-radius:var(--radius); padding:20px; box-shadow:var(--shadow)}
+    .card h3{margin:.2rem 0 .6rem}
+    .pill{display:inline-block; font-size:.8rem; padding:4px 10px; border-radius:999px; background:#eef6ee; color:var(--brand); border:1px solid #e0eee0}
+    .tip{border-left:6px solid var(--accent); background:#fff8e6; padding:14px 16px; border-radius:12px; box-shadow:var(--shadow)}
+
+    /* Lists */
+    ul.clean{list-style:none; padding:0; margin:0}
+    ul.clean li{padding-left:26px; position:relative; margin:10px 0}
+    ul.clean li::before{content:"✔"; position:absolute; left:0; top:0;}
+
+    ol.steps{counter-reset:step; padding-left:0;}
+    ol.steps li{list-style:none; margin:12px 0; padding-left:36px; position:relative}
+    ol.steps li::before{counter-increment:step; content:"Step " counter(step) ":"; position:absolute; left:0; top:0; font-weight:700; color:var(--brand)}
+
+    /* Vegetable cards */
+    .veg-card{display:grid; grid-template-columns:120px 1fr; gap:16px; align-items:start}
+    .veg-emoji{font-size:48px; width:120px; height:120px; display:grid; place-items:center; background:#f0f7f0; border-radius:16px; border:1px solid #e0eee0}
+    @media (max-width:560px){.veg-card{grid-template-columns:1fr}}
+
+    /* Footer */
+    footer{border-top:1px solid #e4ece4; padding:28px 20px; margin-top:24px; background:#fff}
+    .small{font-size:.9rem; color:#456245}
+
+    /* Contact */
+    form{display:grid; gap:12px}
+    input,textarea{width:100%; padding:12px 14px; border-radius:12px; border:1px solid #dfe9df; background:#fff}
+    input:focus,textarea:focus{outline:3px solid var(--ring); border-color:var(--brand)}
+    textarea{min-height:120px}
+
+    /* Back to top */
+    .to-top{position:fixed; right:18px; bottom:18px; background:var(--brand); color:#fff; border:none; border-radius:999px; padding:12px 14px; box-shadow:var(--shadow); cursor:pointer}
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <nav class="nav" aria-label="Main">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><span>🌿</span></div>
+        <span>Macbee's Vegie Tales</span>
+      </div>
+      <div class="menu">
+        <a href="#home">Home</a>
+        <a href="#beginners">Beginner’s Guide</a>
+        <a href="#library">Vegetable Library</a>
+        <a href="#tools">Tools & Materials</a>
+        <a href="#Order">Order Seeds and Vegetables</a>
+        <a href="#contact">Contact</a>
+       
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero / Home -->
+  <main id="home" class="hero" role="main">
+    <div class="hero-card" aria-labelledby="home-title">
+      <div class="eyebrow">Welcome Lovies</div>
+      <h1 id="home-title">Grow your own healthy vegetables with Macbee’s Vegie Tales</h1>
+      <p class="lead">Do you know where your vegetables come from or how they’re grown? At Macbee’s Vegie Tales, we guide you to grow your own healthy produce because there’s <strong>gold in the soil</strong>, and its waiting for you.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#beginners">Start Your Journey</a>
+        <a class="btn btn-ghost" href="#library">Explore Vegetable Guides</a>
+      </div>
+    </div>
+          <! ---mp4 Video card --->
+      <div class="hero-card">
+    <video controls style="width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(18,54,18,.08)"  controls autoplay muted loop playsinline style>
+      <source src="avatar video.mp4" type="video/mp4">
+    </video>
+    <div class="sound icon"
+     id="sound-toggle">Please Tap On Sound Icon For Sound</div>
+    </div>
+
+  </div>
+    </div>
+  </main>
+
+  <!-- Beginner's Guide -->
+  <section id="beginners" aria-labelledby="beg-title">
+    <div class="container">
+      <div class="eyebrow">Step 1</div>
+      <h2 class="section-title" id="beg-title">Beginner’s Guide – Basic farming tips</h2>	
+      <p class="section-sub">Master these three basics and you’re halfway to harvest.</p>
+
+      <div class="grid cols-3">
+        <article class="card" aria-labelledby="soil-title">
+          <span class="pill">Soil Preparation</span>
+          <h3 id="soil-title">Healthy soil, healthy plants</h3>
+          <ul class="clean">
+            <li><strong>Choose the right spot:</strong> Pick a place with loose, well-drained soil.</li>
+            <li><strong>Remove weeds & stones:</strong> This gives your vegetables space to grow.</li>
+            <li><strong>Add organic matter:</strong> Mix in compost or well-rotted manure to enrich nutrients.</li>
+            <li><strong>Test the soil (optional):</strong> Most vegetables like pH 6–7.</li>
+          </ul>
+        </article>
+
+        <article class="card" aria-labelledby="water-title">
+          <span class="pill">Watering</span>
+          <h3 id="water-title">Not too much, not too little</h3>
+          <ul class="clean">
+            <li><strong>Regular but gentle:</strong> Water early morning or late afternoon.</li>
+            <li><strong>Avoid overwatering:</strong> Roots need air as well as water; too much can cause rot.</li>
+            <li><strong>Deep watering:</strong> Better to water deeply 2–3× per week than sprinkle daily.</li>
+          </ul>
+        </article>
+
+        <article class="card" aria-labelledby="sun-title">
+          <span class="pill">Sunlight</span>
+          <h3 id="sun-title">Nature’s energy</h3>
+          <ul class="clean">
+            <li><strong>Most vegetables love sun:</strong> Aim for 6–8 hours      </div>
+
+      <div class="tip" role="note" aria-label="Macbee’s Tip"><strong>💡 Macbee’s Tip:</strong> Healthy vegetables come from happy soil, proper watering, and the right amount of sunshine. Master these three, and you’re already halfway to harvesting!</div>
+    </div>
+  </section>
+
+  <!-- Vegetable Library -->
+  <section id="library" aria-labelledby="lib-title">
+    <div class="container">
+      <div class="eyebrow">Step 2</div>
+      <h2 class="section-title" id="lib-title">Vegetable Library – Step-by-Step Guides</h2>
+      <p class="section-sub">Start with one or two vegetables, then add more as your confidence grows.</p>
+
+      <div class="grid cols-2">
+        <!-- Tomatoes -->
+        <article class="card veg-card" aria-labelledby="tomato-title">
+          <div class="veg-emoji" aria-hidden="true">🍅</div>
+          <div>
+            <h3 id="tomato-title">Tomatoes – The garden favorite</h3>
+            <ol class="steps">
+              <li>Choose a sunny spot (6–8 hours of sunlight).</li>
+              <li>Prepare soil with compost or manure.</li>
+              <li>Plant seeds or seedlings 60cm apart.</li>
+              <li>Water regularly, keeping soil moist but not soggy.</li>
+              <li>Support plants with stakes or cages as they grow.</li>
+            </ol>
+            <p><strong>Harvest:</strong> Pick when fruits are red and firm.</p>
+          </div>
+        </article>
+
+        <!-- Okra -->
+        <article class="card veg-card" aria-labelledby="okra-title">
+          <div class="veg-emoji" aria-hidden="true">🌱</div>
+          <div>
+            <h3 id="okra-title">Okra – Easy and productive</h3>
+            <ol class="steps">
+              <li>Select a sunny spot with well-drained soil.</li>
+              <li>Plant seeds directly into the ground, 30–40cm apart.</li>
+              <li>Water lightly but often until seedlings establish.</li>
+              <li>Weed regularly to avoid competition.</li>
+            </ol>
+            <p><strong>Harvest:</strong> Pick pods when 7–10cm long for best taste.</p>
+          </div>
+        </article>
+
+        <!-- Lettuce -->
+        <article class="card veg-card" aria-labelledby="lettuce-title">
+          <div class="veg-emoji" aria-hidden="true">🥬</div>
+          <div>
+            <h3 id="lettuce-title">Lettuce – Fresh and fast</h3>
+            <ol class="steps">
+              <li> Plant in cooler seasons or partial shade.</li>
+              <li> Sow seeds directly or in seed trays, 20–25cm apart.</li>
+              <li> Keep soil moist — lettuce hates dryness.</li>
+              <li> Protect from pests like snails or caterpillars.</li>
+            </ol>
+            <p><strong>Harvest:</strong> Cut leaves when big enough, or harvest the whole head.</p>
+          </div>
+        </article>
+
+        <!-- Carrots -->
+        <article class="card veg-card" aria-labelledby="carrot-title">
+          <div class="veg-emoji" aria-hidden="true">🥕</div>
+          <div>
+            <h3 id="carrot-title">Carrots – Sweet and crunchy</h3>
+            <ol class="steps">
+              <li> Choose loose, sandy soil (no stones).</li>
+              <li> Sow seeds directly in rows 25–30cm apart.</li>
+              <li> Thin seedlings to 5–8cm apart for proper growth.</li>
+              <li> Water deeply once or twice a week.</li>
+            </ol>
+            <p><strong>Harvest:</strong> Pull when roots reach desired size — usually 70–80 days.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="tip" role="note"><strong>💡 Macbee’s Tip:</strong> Start with one or two vegetables, master them, then try more. Success builds confidence!</div>
+    </div>
+  </section>
+
+  <!-- Tools & Materials -->
+  <section id="tools" aria-labelledby="tools-title">
+    <div class="container">
+      <div class="eyebrow">Step 3</div>
+      <h2 class="section-title" id="tools-title">Tools & Materials – What you’ll need</h2>
+      <p class="section-sub">You don’t need fancy equipment to begin. Here’s a simple starter kit.</p>
+
+      <div class="grid cols-3">
+        <article class="card" aria-labelledby="tools-gardening">
+          <span class="pill">Gardening Tools 🛠️</span>
+          <h3 id="tools-gardening">Essentials</h3>
+          <ul class="clean">
+            <li><strong>Hand trowel:</strong> Dig small holes, transplant seedlings.</li>
+            <li><strong>Garden hoe:</strong> Weed and loosen soil.</li>
+            <li><strong>Watering can or hose:</strong> Keep plants hydrated.</li>
+            <li><strong>Garden fork:</strong> Turn and aerate soil.</li>
+            <li><strong>Pruning shears:</strong> Trim and harvest.</li>
+            <li><strong>Gloves:</strong> Protect your hands.</li>
+          </ul>
+        </article>
+
+        <article class="card" aria-labelledby="tools-materials">
+          <span class="pill">Growing Materials 🌱</span>
+          <h3 id="tools-materials">Soil helpers</h3>
+          <ul class="clean">
+            <li><strong>Seeds or seedlings:</strong> Choose varieties suited to your climate.</li>
+            <li><strong>Compost or manure:</strong> Enrich the soil with nutrients.</li>
+            <li><strong>Mulch:</strong> Straw, dry leaves, or grass clippings to retain moisture.</li>
+            <li><strong>Pots or containers:</strong> Great for small spaces.</li>
+          </ul>
+        </article>
+
+        <article class="card" aria-labelledby="tools-extras">
+          <span class="pill">Extras for Success 🌞💧</span>
+          <h3 id="tools-extras">Nice-to-haves</h3>
+          <ul class="clean">
+            <li><strong>Sunlight access:</strong> 6–8 hours for most vegetables.</li>
+            <li><strong>Water source:</strong> Nearby tap, rainwater tank, or well.</li>
+            <li><strong>Notebook:</strong> Track planting dates, growth, and harvests.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="tip" role="note"><strong>💡 Macbee’s Tip:</strong> Start small. With a trowel, watering can, seeds, and healthy soil, you can grow a lot. Add tools as you grow.</div>
+    </div>
+  </section>
+
+<!-- Order your fresh vegies and seeds -->
+  <section id="Order" aria-labelledby="Your healthy seeds and vegetables">
+    <div class="container">
+      <div class="eyebrow"></div>
+   </section>
+
+<!-- Order Section -->
+<section id="order" style="padding:3rem 2rem; background:#fff; box-shadow:0 -4px 12px rgba(0,0,0,0.05);">
+  <h2 style="color:#4CAF50;">🌱 Order Seeds</h2>
+  <p>Choose from our collection of organic seeds and start your garden NOW!</p>
+  
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:1.5rem; margin-top:2rem;">
+    
+    <!-- Product card -->
+    <div style="background:#f7fbf4; padding:1rem; border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,0.08); text-align:center;">
+      <img src="tomato-seeds.jpg" alt="Tomato Seeds" style="max-width:100%; border-radius:8px;">
+      <h3>Tomato Seeds</h3>
+      <p>Rich and juicy heirloom tomatoes 🌿</p>
+      <strong>$3.50 / pack</strong><br>
+      <button style="margin-top:0.5rem; padding:0.5rem 1rem; border:none; background:#4CAF50; color:white; border-radius:8px; cursor:pointer;">Add to Cart</button>
+    </div>
+
+    <div style="background:#f7fbf4; padding:1rem; border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,0.08); text-align:center;">
+      <img src="carrot-seeds.jpg" alt="Carrot Seeds" style="max-width:100%; border-radius:8px;">
+      <h3>Carrot Seeds</h3>
+      <p>Sweet crunchy orange carrots 🥕</p>
+      <strong>$2.50 / pack</strong><br>
+      <button style="margin-top:0.5rem; padding:0.5rem 1rem; border:none; background:#4CAF50; color:white; border-radius:8px; cursor:pointer;">Add to Cart</button>
+    </div>
+
+    <div style="background:#f7fbf4; padding:1rem; border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,0.08); text-align:center;">
+      <img src="spinach-seeds.jpg" alt="Spinach Seeds" style="max-width:100%; border-radius:8px;">
+      <h3>Spinach Seeds</h3>
+      <p>Fast-growing leafy greens 🥬</p>
+      <strong>$2.00 / pack</strong><br>
+      <button style="margin-top:0.5rem; padding:0.5rem 1rem; border:none; background:#4CAF50; color:white; border-radius:8px; cursor:pointer;">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+  <!-- Contact -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <h2 class="section-title" id="contact-title">Contact / Ask Macbee</h2>
+      <p class="section-sub">Have a question or need help? Send a message.</p>
+
+      <div class="grid cols-2">
+        <form aria-label="Contact form" onsubmit="event.preventDefault(); alert('Thanks! Your message has been noted.'); this.reset();">
+          <label>
+            <span>Name</span>
+            <input type="text" name="name" placeholder="Your name" required />
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea name="message" placeholder="How can Macbee help?" required></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">Send Message</button>
+        </form>
+
+        <aside class="card">
+          <h3>Reach us directly</h3>
+          <p class="small">Email: <a href="mailto:macbeesvegie.example">macbeesvegie.com</a><br/>Phone/WhatsApp:0551828172</p>
+          <p class="small">Follow for tips: <a href="#">Facebook</a> · <a href="#">Instagram</a> · <a href="#">YouTube</a></p>
+          <h4 class="small">Purpose: Teach complete beginners how to grow various vegetables easily at home or on small farms.</h4>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container small">© <span id="year"></span> Macbee's Vegie Tales · “There’s gold in the soil.”</div>
+  </footer>
+
+  <button class="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+  <script>
+    // Update year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
